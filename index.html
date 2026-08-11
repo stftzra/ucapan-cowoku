@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday, Ragil Pramana ✨</title>
+  
+  <!-- Google Fonts & Font Awesome Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    :root {
+      --bg-gradient: linear-gradient(135deg, #180814 0%, #2a0e21 50%, #12040e 100%);
+      --rose-gold: #e8a598;
+      --soft-pink: #fbe3e8;
+      --card-bg: rgba(255, 255, 255, 0.06);
+      --glass-border: rgba(232, 165, 152, 0.25);
+      --text-gold: #f3a683;
+      --text-light: #f7f1e3;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: #0f050d;
+      background-image: var(--bg-gradient);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 25px 15px;
+      color: var(--text-light);
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Floating Dust Background */
+    .stars-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      background: radial-gradient(circle at 50% 30%, rgba(232, 165, 152, 0.18), transparent 70%);
+    }
+
+    .sparkle-particle {
+      position: absolute;
+      list-style: none;
+      border-radius: 50%;
+      background: rgba(255, 222, 204, 0.7);
+      animation: floatSparkle 12s infinite linear;
+      box-shadow: 0 0 12px rgba(255, 222, 204, 0.9);
+    }
+
+    @keyframes floatSparkle {
+      0% { transform: translateY(100vh) scale(0); opacity: 0; }
+      50% { opacity: 0.8; }
+      100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }
+    }
+
+    /* Main Glass Card */
+    .main-card {
+      position: relative;
+      z-index: 10;
+      background: var(--card-bg);
+      backdrop-filter: blur(30px);
+      -webkit-backdrop-filter: blur(30px);
+      border-radius: 30px;
+      border: 1px solid var(--glass-border);
+      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.7), inset 0 0 25px rgba(255, 255, 255, 0.05);
+      max-width: 490px;
+      width: 100%;
+      padding: 35px 25px;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    /* INTRO SCREEN */
+    .game-screen {
+      transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+      padding: 10px 0;
+    }
+
+    .game-sub {
+      font-family: 'Cinzel', serif;
+      font-size: 0.75rem;
+      letter-spacing: 3px;
+      color: var(--text-gold);
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .game-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      font-weight: 500;
+      color: #ffffff;
+      margin-bottom: 30px;
+    }
+
+    .envelope-wrapper {
+      position: relative;
+      width: 200px;
+      height: 140px;
+      background: #2a1321;
+      border: 1px solid rgba(232, 165, 152, 0.4);
+      border-radius: 12px;
+      margin: 0 auto 30px auto;
+      cursor: pointer;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+      transition: all 0.4s ease;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .envelope-wrapper:hover {
+      transform: translateY(-5px) scale(1.03);
+      border-color: var(--rose-gold);
+      box-shadow: 0 20px 40px rgba(232, 165, 152, 0.3);
+    }
+
+    .wax-seal {
+      width: 55px;
+      height: 55px;
+      background: radial-gradient(circle, #e74c3c 0%, #c0392b 100%);
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.4), inset 0 0 8px rgba(255,255,255,0.3);
+      color: #fff;
+      font-size: 1.2rem;
+      border: 2px dashed rgba(255,255,255,0.4);
+      transition: all 0.3s;
+    }
+
+    .envelope-wrapper:hover .wax-seal {
+      transform: scale(1.1) rotate(10deg);
+    }
+
+    .game-instruction {
+      font-size: 0.85rem;
+      color: rgba(255, 255, 255, 0.7);
+      font-weight: 300;
+      letter-spacing: 0.5px;
+    }
+
+    /* MAIN CONTENT */
+    .main-screen {
+      display: none;
+      animation: fadeInLuxury 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes fadeInLuxury {
+      from { opacity: 0; transform: translateY(20px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .badge-tag {
+      display: inline-block;
+      font-family: 'Cinzel', serif;
+      font-size: 0.7rem;
+      letter-spacing: 3px;
+      color: var(--text-gold);
+      text-transform: uppercase;
+      border-bottom: 1px solid var(--text-gold);
+      padding-bottom: 4px;
+      margin-bottom: 15px;
+    }
+
+    h1.luxury-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.85rem;
+      font-weight: 600;
+      background: linear-gradient(135deg, #ffffff 0%, #f7d6e0 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 10px;
+      line-height: 1.3;
+    }
+
+    /* ELEGANT "I LOVE YOU" BANNER */
+    .love-banner {
+      font-family: 'Alex Brush', cursive;
+      font-size: 2.3rem;
+      color: var(--rose-gold);
+      text-shadow: 0 0 15px rgba(232, 165, 152, 0.5);
+      margin-bottom: 25px;
+      letter-spacing: 1px;
+    }
+
+    /* POLAROID SLIDER */
+    .polaroid-box {
+      background: rgba(255, 255, 255, 0.03);
+      padding: 10px;
+      border-radius: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      margin-bottom: 30px;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+    }
+
+    .slider-viewport {
+      position: relative;
+      width: 100%;
+      height: 310px;
+      border-radius: 14px;
+      overflow: hidden;
+    }
+
+    .slide {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      transition: opacity 1s ease, transform 1s ease;
+      transform: scale(1.05);
+    }
+
+    .slide.active {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .slider-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(15, 5, 13, 0.6);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      cursor: pointer;
+      color: #fff;
+      font-size: 0.85rem;
+      z-index: 5;
+      transition: all 0.3s;
+    }
+
+    .slider-btn:hover { background: rgba(232, 165, 152, 0.8); color: #0f050d; }
+    .slider-btn.prev { left: 12px; }
+    .slider-btn.next { right: 12px; }
+
+    /* PAPER LETTER */
+    .letter-paper {
+      background: rgba(255, 255, 255, 0.96);
+      color: #2c1221;
+      border-radius: 20px;
+      padding: 32px 24px;
+      text-align: left;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.15rem;
+      line-height: 1.85;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+      margin-bottom: 30px;
+      position: relative;
+    }
+
+    .letter-paper p {
+      margin-bottom: 16px;
+      letter-spacing: 0.2px;
+    }
+
+    .letter-paper p:last-child {
+      margin-bottom: 0;
+    }
+
+    .letter-paper strong {
+      color: #8e2a49;
+      font-weight: 600;
+    }
+
+    .gold-quote {
+      text-align: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      font-style: italic;
+      color: #8e2a49;
+      background: #fdf0f2;
+      padding: 16px;
+      border-radius: 12px;
+      border-left: 3px solid #e8a598;
+      margin: 20px 0 !important;
+    }
+
+    .signature-text {
+      text-align: right;
+      margin-top: 25px;
+      font-family: 'Alex Brush', cursive;
+      font-size: 2.2rem;
+      color: #8e2a49;
+    }
+
+    .love-footer {
+      text-align: center;
+      font-family: 'Cinzel', serif;
+      font-size: 0.85rem;
+      letter-spacing: 3px;
+      color: #8e2a49;
+      margin-top: 15px;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+
+    /* BUTTON ACTION */
+    .btn-wrapper {
+      display: flex;
+      gap: 12px;
+    }
+
+    .btn-gold {
+      flex: 1;
+      background: linear-gradient(135deg, #e8a598 0%, #c07d72 100%);
+      color: #ffffff;
+      border: none;
+      padding: 14px 20px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 10px 25px rgba(232, 165, 152, 0.25);
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-gold:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 15px 30px rgba(232, 165, 152, 0.4);
+      background: linear-gradient(135deg, #f0b5a9 0%, #cc887d 100%);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: var(--text-light);
+    }
+
+    .btn-outline:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(255, 255, 255, 0.5);
+    }
+
+    audio { display: none; }
+  </style>
+</head>
+<body>
+
+  <!-- Floating Background Particles -->
+  <div class="stars-bg">
+    <div class="sparkle-particle" style="left: 10%; width: 4px; height: 4px; animation-delay: 0s;"></div>
+    <div class="sparkle-particle" style="left: 30%; width: 6px; height: 6px; animation-delay: 3s;"></div>
+    <div class="sparkle-particle" style="left: 55%; width: 3px; height: 3px; animation-delay: 1s;"></div>
+    <div class="sparkle-particle" style="left: 78%; width: 5px; height: 5px; animation-delay: 5s;"></div>
+    <div class="sparkle-particle" style="left: 90%; width: 4px; height: 4px; animation-delay: 2s;"></div>
+  </div>
+
+  <div class="main-card">
+
+    <!-- INTRO SCREEN -->
+    <div class="game-screen" id="gameScreen">
+      <div class="game-sub">A Private Message</div>
+      <h2 class="game-title">Surat Rahasia Untuk Ragil ✨</h2>
+      
+      <div class="envelope-wrapper" onclick="unlockLetter()">
+        <div class="wax-seal" id="waxSeal">
+          <i class="fa-solid fa-heart"></i>
+        </div>
+      </div>
+
+      <div class="game-instruction">Ketuk amplop bertinta merah di atas untuk membuka ucapan ✉️</div>
+    </div>
+
+    <!-- MAIN LETTER SCREEN -->
+    <div class="main-screen" id="mainScreen">
+      <div class="badge-tag">Special Celebration</div>
+      <h1 class="luxury-title">Happy Birthday,<br>Ragil Pramana ✨</h1>
+      
+      <!-- Elegant I Love You Header -->
+      <div class="love-banner">I Love You So Much 🤍</div>
+
+      <!-- Slider Polaroid -->
+      <div class="polaroid-box">
+        <div class="slider-viewport">
+          <button class="slider-btn prev" onclick="moveSlide(-1)"><i class="fa-solid fa-arrow-left"></i></button>
+          <button class="slider-btn next" onclick="moveSlide(1)"><i class="fa-solid fa-arrow-right"></i></button>
+
+          <div class="slide active">
+            <img src="ara.jpeg" alt="Ara" onerror="this.src='https://picsum.photos/id/1018/600/400'">
+          </div>
+          <div class="slide">
+            <img src="kita.jpeg" alt="Kita" onerror="this.src='https://picsum.photos/id/1025/600/400'">
+          </div>
+          <div class="slide">
+            <img src="ragil.jpeg" alt="Ragil" onerror="this.src='ragil.jpeg'">
+          </div>
+        </div>
+      </div>
+
+      <!-- Content Surat -->
+      <div class="letter-paper">
+        <p>Hari ini adalah hari yang spesial, karena di hari ini seseorang yang sangat berarti buat Ara bertambah satu tahun lagi.</p>
+
+        <p>Selamat ulang tahun, Ragil. Semoga di umur kamu yang sekarang, kamu selalu diberikan kesehatan, kebahagiaan, umur yang panjang, rezeki yang luas, dan segala hal baik yang kamu inginkan bisa perlahan datang ke hidup kamu.</p>
+
+        <p>Semoga semua urusan kamu dipermudah, semua rencana kamu dilancarkan, dan semua mimpi yang sedang kamu perjuangkan bisa satu per satu menjadi kenyataan.</p>
+
+        <p>Kalau mengingat semuanya, rasanya nggak terasa ya... Kita sudah bersama selama <strong>1 tahun 4 bulan.</strong></p>
+
+        <p>Kita bertemu di tahun 2025. Saat itu mungkin kita belum pernah membayangkan kalau sebuah pertemuan sederhana bisa membawa kita sampai sejauh ini.</p>
+
+        <p>Dari awalnya hanya saling mengenal, kemudian menjadi dekat, menjadi tempat untuk bercerita, menjadi tempat untuk berbagi tawa, sampai akhirnya kamu menjadi seseorang yang sangat berarti dalam hidup Ara.</p>
+
+        <p>Selama kita bersama tentu nggak semuanya selalu sempurna. Ada hari ketika kita tertawa bersama. Ada hari ketika kita saling memahami. Ada juga hari ketika kita berbeda pendapat atau mungkin sama-sama merasa lelah.</p>
+
+        <p>Tapi dari semua itu, Ara bersyukur karena sampai sekarang kita masih memilih untuk bertahan dan berjalan bersama.</p>
+
+        <p>Terima kasih sudah hadir dalam hidup Ara. Terima kasih untuk semua perhatian, waktu, cerita, candaan, tawa, dan semua kenangan yang sudah kita buat bersama.</p>
+
+        <p>Terima kasih karena sudah menjadi Ragil yang Ara kenal. Terima kasih sudah mau berjalan bersama Ara sampai sejauh ini.</p>
+
+        <p>Ara nggak tahu bagaimana cerita kita nantinya. Tapi Ara punya satu harapan sederhana...</p>
+
+        <p>Semoga kita bisa tetap <strong>bareng-bareng terus.</strong> Semoga kita masih bisa merayakan ulang tahun kamu di tahun-tahun berikutnya.</p>
+
+        <p>Semoga nanti kita bisa membuka kembali foto-foto ini, melihat semua kenangan yang pernah kita buat, lalu tersenyum sambil berkata,</p>
+
+        <p class="gold-quote">"Ternyata kita sudah sejauh ini ya." 🤍</p>
+
+        <p>Semoga kita terus belajar untuk memahami satu sama lain. Terus belajar menjadi lebih baik. Saling mendukung. Saling mengingatkan. Saling menguatkan. Dan tentunya membuat semakin banyak kenangan baru.</p>
+
+        <p>Ara ingin perjalanan kita tidak berhenti di <strong>1 tahun 4 bulan</strong> saja.</p>
+
+        <p>Semoga masih ada banyak bulan, banyak tahun, banyak cerita, banyak perjalanan, banyak tawa, dan banyak momen yang bisa kita lalui bersama.</p>
+
+        <p>Sekali lagi... <strong>Happy Birthday, Ragil Pramana! 🎂🤍</strong></p>
+
+        <p>Panjang umur ya. Sehat selalu. Bahagia selalu. Semoga semua doa baik yang kamu panjatkan hari ini dikabulkan satu per satu.</p>
+
+        <p>Jangan pernah merasa sendirian dalam mengejar impian kamu. Teruslah menjadi Ragil yang Ara kenal. Dan semoga sampai kapan pun, kita tetap menjadi <strong>"kita".</strong></p>
+
+        <p>Selamat bertambah usia, sayang. Semoga perjalanan hidup kamu semakin indah. Dan semoga Ara masih bisa menjadi bagian kecil dari perjalanan itu. 🤍</p>
+
+        <div class="love-footer">— I Love You Always —</div>
+
+        <div class="signature-text">
+          With Love, Ara 🤍
+        </div>
+      </div>
+
+      <!-- Control Buttons -->
+      <div class="btn-wrapper">
+        <button class="btn-gold" onclick="toggleAudio()">
+          <i class="fa-solid fa-volume-high" id="musicIcon"></i> <span id="musicText">Musik Aktif</span>
+        </button>
+        <button class="btn-gold btn-outline" onclick="triggerConfetti()">
+          <i class="fa-solid fa-sparkles"></i> Confetti
+        </button>
+      </div>
+
+      <!-- Audio Element -->
+      <audio id="birthdayMusic" loop preload="auto">
+        <source src="birthday.mp3" type="audio/mpeg">
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+      </audio>
+
+    </div>
+  </div>
+
+  <!-- Confetti JS -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  <script>
+    const gameScreen = document.getElementById('gameScreen');
+    const mainScreen = document.getElementById('mainScreen');
+    const audio = document.getElementById('birthdayMusic');
+    const musicIcon = document.getElementById('musicIcon');
+    const musicText = document.getElementById('musicText');
+
+    function unlockLetter() {
+      gameScreen.style.opacity = '0';
+      gameScreen.style.transform = 'scale(0.9)';
+      
+      setTimeout(() => {
+        gameScreen.style.display = 'none';
+        mainScreen.style.display = 'block';
+
+        // Play Music
+        audio.play().then(() => {
+          musicIcon.className = 'fa-solid fa-volume-high';
+          musicText.innerText = 'Pause Lagu';
+        }).catch(err => {
+          musicIcon.className = 'fa-solid fa-volume-xmark';
+          musicText.innerText = 'Putar Lagu';
+        });
+
+        // Launch Confetti
+        triggerConfetti();
+      }, 500);
+    }
+
+    function toggleAudio() {
+      if (audio.paused) {
+        audio.play();
+        musicIcon.className = 'fa-solid fa-volume-high';
+        musicText.innerText = 'Pause Lagu';
+      } else {
+        audio.pause();
+        musicIcon.className = 'fa-solid fa-volume-xmark';
+        musicText.innerText = 'Putar Lagu';
+      }
+    }
+
+    // SLIDER LOGIC
+    let slideIndex = 0;
+    const slides = document.querySelectorAll('.slide');
+
+    function renderSlide(index) {
+      slides.forEach(slide => slide.classList.remove('active'));
+      slideIndex = (index + slides.length) % slides.length;
+      slides[slideIndex].classList.add('active');
+    }
+
+    function moveSlide(direction) {
+      renderSlide(slideIndex + direction);
+    }
+
+    setInterval(() => {
+      if (mainScreen.style.display === 'block') {
+        moveSlide(1);
+      }
+    }, 4500);
+
+    // CONFETTI EFFECT
+    function triggerConfetti() {
+      if (typeof confetti === 'function') {
+        confetti({
+          particleCount: 80,
+          spread: 80,
+          origin: { y: 0.6 },
+          colors: ['#e8a598', '#f3a683', '#ffffff', '#f1c40f']
+        });
+      }
+    }
+  </script>
+</body>
+</html>
